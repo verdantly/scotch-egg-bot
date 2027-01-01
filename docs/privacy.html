@@ -112,7 +112,7 @@
     <main id="main-content" tabindex="-1" class="flex-1 w-full max-w-4xl mx-auto px-6 py-16">
         <div class="bg-white dark:bg-gray-800 rounded-lg p-8 md:p-12 shadow-lg border border-cream-dark dark:border-gray-700 transition-colors duration-300">
             <h1 class="text-4xl font-serif font-bold text-charcoal dark:text-white mb-2">Privacy Policy</h1>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mb-8">Last Updated: June 2026</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-8">Last Updated: January 2027</p>
 
             <div class="space-y-8 text-gray-700 dark:text-gray-300 leading-relaxed text-lg">
                 <section>
@@ -128,8 +128,8 @@
                         To perform its core functions (scheduling and sending event reminders), the Bot collects and processes limited operational parameters, including:
                     </p>
                     <ul class="list-disc pl-6 space-y-2">
-                        <li><strong>Guild (Server) IDs and Channel IDs:</strong> To identify which Discord server has configured the Bot and where event announcements should be posted.</li>
-                        <li><strong>Discord User IDs:</strong> When server members click the <strong>⏰ Remind Me!</strong> button to opt in to a scheduled reminder, their unique Discord User ID is saved so the Bot can notify them at the appropriate time.</li>
+                        <li><strong>Guild (Server) IDs, Channel IDs, Thread IDs, and Optional Role IDs:</strong> To identify which Discord server has configured the Bot, where announcements and discussion threads live, and (if configured via <code>/settings pingrole</code>) which role to ping on new announcements.</li>
+                        <li><strong>Discord User IDs:</strong> When server members click the <strong>⏰ Remind Me!</strong> button—or click Discord's native <strong>Interested</strong> button if a server enables <code>/settings syncinterested</code>—their unique Discord User ID is saved so the Bot can notify them at the appropriate time. When <code>/ping</code> is used in an event's discussion thread, the Bot also transiently reads Discord's native Interested list to mention signed-up attendees without storing those extra IDs unless Interested Sync is enabled.</li>
                         <li><strong>Discord Scheduled Event Data:</strong> Event names, links, start times, and duration data to create announcements and calculate scheduled notifications.</li>
                     </ul>
                 </section>
@@ -137,15 +137,16 @@
                 <section>
                     <h2 class="text-2xl font-serif font-bold text-charcoal dark:text-white mb-4">3. How We Use Data</h2>
                     <p>
-                        Data is used **exclusively** to facilitate the core reminder features of the Bot:
+                        Data is used <strong>exclusively</strong> to facilitate the core reminder features of the Bot:
                     </p>
                     <ul class="list-disc pl-6 space-y-2 mt-4">
-                        <li>Posting event announcements in your server's configured channel.</li>
+                        <li>Posting event announcements and optional discussion threads in your server's configured channel.</li>
                         <li>Sending direct messages (DMs) or posting public @ pings to users who opted in.</li>
+                        <li>Mentioning signed-up event attendees inside an event's discussion thread when an authorized user runs <code>/ping</code>.</li>
                         <li>Syncing and updating schedules in real-time when event times change.</li>
                     </ul>
                     <p class="mt-4">
-                        The Bot **never** reads, logs, or processes general server message history, chat contents, user profile data, or membership lists.
+                        The Bot <strong>never</strong> reads, logs, or processes general server message history, chat contents, user profile data, or membership lists.
                     </p>
                 </section>
 
