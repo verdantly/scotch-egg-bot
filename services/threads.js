@@ -302,9 +302,80 @@ async function pruneInactiveThreads(guild, customChannel = null) {
     return resultObj;
 }
 
+/**
+ * Finds the event ID associated with a discussion thread ID.
+ * @param {string} threadId
+ * @param {string|null} [guildId=null]
+ * @returns {string|null}
+ */
+function findEventIdByThread(threadId, guildId = null) {
+    if (!threadId || !eventDb) return null;
+    for (const [eventId, data] of Object.entries(eventDb)) {
+        if (!data) continue;
+        if (guildId && data.guildId && data.guildId !== guildId) continue;
+        if (data.threadId === threadId || data.messageId === threadId) {
+            return eventId;
+        }
+    }
+    return null;
+}
+
+/**
+ * Collects signed-up attendees for a scheduled event by merging Scotch Egg opted-in users
+ * with Discord's native Interested subscribers (paginated, up to 500).
+ * @param {import('discord.js').GuildScheduledEvent} event
+ * @param {object|null} [eventData=null]
+ * @returns {Promise<{allIds: Set<string>, activeIds: string[]}>}
+ */
+async function collectEventAttendees(event, eventData = null) {
+    const allIds = new Set();
+
+    // 1. Add Scotch Egg opted-in users
+    if (eventData && eventData.users) {
+        for (const id of Object.keys(eventData.users)) {
+            if (eventData.users[id]) {
+                allIds.add(id);
+            }
+        }
+    }
+
+    // 2. Add Discord native Interested subscribers (paginated, max 5 pages / 500 users)
+    if (event && typeof event.fetchSubscribers === 'function') {
+        let after = undefined;
+        for (let page = 0; page < 5; page++) {
+            const options = { limit: 100 };
+            if (after) options.after = after;
+
+            const subscribers = await event.fetchSubscribers(options).catch(() => null);
+            if (!subscribers || subscribers.size === 0) break;
+
+            let lastUserId = null;
+            for (const subscriber of subscribers.values()) {
+                const user = subscriber?.user || subscriber;
+                if (!user || !user.id) continue;
+                lastUserId = user.id;
+                if (!user.bot) {
+                    allIds.add(user.id);
+                }
+            }
+
+            if (subscribers.size < 100 || !lastUserId) break;
+            after = lastUserId;
+        }
+    }
+
+    const skippedUsers = (eventData && eventData.skippedUsers) ? eventData.skippedUsers : {};
+    const startTs = event ? event.scheduledStartTimestamp : null;
+    const activeIds = Array.from(allIds).filter(id => !(startTs && skippedUsers[id] === startTs));
+
+    return { allIds, activeIds };
+}
+
 module.exports = {
     pruneInactiveThreads,
     pruneChannelThreads,
     isScotchEggDiscussionThread,
+    findEventIdByThread,
+    collectEventAttendees,
     THIRTY_DAYS_MS
 };

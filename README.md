@@ -180,6 +180,9 @@ Administrators can prevent specific events from being announced or having automa
 *   `/myreminders`
     -   **Action:** Lists all upcoming events you are currently receiving reminders for in this server, displays a `⏸️ Next occurrence skipped` badge for skipped recurring sessions, and lets you resume skipped occurrences or cancel reminders via the dropdown menu.
 
+*   `/ping [message]`
+    -   **Action:** Mention everyone signed up for an event (Scotch Egg opted-in users and Discord's native Interested subscribers) inside its discussion thread. Usable by signed-up attendees, the event host, and server admins (5-minute per-thread cooldown; admins exempt).
+
 *   `/help`
     -   **Action:** Displays information on how to use the bot and a list of available commands.
 
