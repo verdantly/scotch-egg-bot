@@ -154,13 +154,59 @@
             </div>
 
             <div class="space-y-12">
+                <!-- Release: v2.5.0 -->
+                <div class="bg-white dark:bg-gray-800 rounded-md p-8 shadow-lg border border-cream-dark dark:border-gray-700 transition-colors">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 border-b border-cream-dark dark:border-gray-700 pb-6">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <h3 class="text-3xl font-serif font-bold text-charcoal dark:text-white">v2.5.0</h3>
+                                <span class="bg-breadcrumb/10 dark:bg-eggyolk/15 text-breadcrumb dark:text-eggyolk text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Latest Release</span>
+                            </div>
+                            <span class="inline-block mt-1 text-sm font-medium text-gray-500 dark:text-gray-400">January 1, 2027</span>
+                        </div>
+                        <a href="#download" class="mt-4 md:mt-0 bg-breadcrumb text-white px-5 py-2 rounded-full font-medium hover:bg-breadcrumb-dark transition-colors shadow-sm inline-block text-center text-sm">Download Release</a>
+                    </div>
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="flex items-center text-xl font-bold text-charcoal dark:text-white mb-3">
+                                <span class="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mr-3">Added</span> New Features
+                            </h4>
+                            <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
+                                <li><strong>Discussion Thread Attendee Mention (<code>/ping [message]</code>):</strong> Signed-up attendees (both Scotch Egg opted-in users and Discord's native <strong>Interested</strong> subscribers), the event host, and server administrators (<code>Manage Server</code>) can now run <code>/ping</code> inside an active event's discussion thread to mention everyone signed up for the event. Includes an optional message, a 5-minute per-thread cooldown (admins exempt), automatic 2,000-character message chunking, safe <code>allowedMentions</code> (preventing <code>@everyone</code> / role injection), and full localization across all 5 languages (<code>en</code>, <code>es</code>, <code>de</code>, <code>fr</code>, <code>pt</code>).</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="flex items-center text-xl font-bold text-charcoal dark:text-white mb-3">
+                                <span class="bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mr-3">Changed</span> Enhancements
+                            </h4>
+                            <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
+                                <li><strong>Raspberry Pi Gateway &amp; Cache Optimization:</strong> Removed the unused <code>GuildMessages</code> gateway intent and applied bounded <code>Options.cacheWithLimits(...)</code> cache limits in <code>index.js</code> to minimize memory usage on single-board computers.</li>
+                                <li><strong>Docker Build Hygiene:</strong> Updated <code>Dockerfile</code> to use <code>npm ci --omit=dev</code> in place of the deprecated <code>--only=production</code> flag.</li>
+                                <li><strong>Consistent Ephemeral Flags:</strong> Updated <code>/upcoming</code> and <code>/myreminders</code> to use <code>MessageFlags.Ephemeral</code>.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="flex items-center text-xl font-bold text-charcoal dark:text-white mb-3">
+                                <span class="bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mr-3">Fixed</span> Bug Fixes
+                            </h4>
+                            <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
+                                <li><strong>Fail-Closed Authorization on <code>/announceevent</code>:</strong> Fixed <code>isAdmin</code> to default to <code>false</code> when member permissions are unavailable instead of failing open.</li>
+                                <li><strong>Serialized Config Writes:</strong> Serialized <code>saveConfig()</code> through a promise queue in <code>storage.js</code> so rapid concurrent <code>/settings view</code> toggle clicks cannot collide on <code>config.json.tmp</code>.</li>
+                                <li><strong>Stale <code>skippedUsers</code> Pruning on Rollover:</strong> Recurring event rollovers now automatically prune expired <code>skippedUsers</code> entries from <code>events.json</code>.</li>
+                                <li><strong>Option-Budget Pagination in <code>/myreminders</code>:</strong> Paginated <code>/myreminders</code> by Discord's 25-option select menu budget so skipped recurring events never push later events out of the dropdown.</li>
+                                <li><strong>Fresh Event Details in Reminders:</strong> Reminder dispatches now prefer fresh <code>name</code>, <code>description</code>, and <code>location</code> fields from the live Discord REST check rather than stale closure values.</li>
+                                <li><strong>Security Dependency Patch:</strong> Updated <code>ws</code> via <code>npm audit fix</code> to resolve high-severity WebSocket DoS advisories.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Release: v2.4.0 -->
                 <div class="bg-white dark:bg-gray-800 rounded-md p-8 shadow-lg border border-cream-dark dark:border-gray-700 transition-colors">
                     <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 border-b border-cream-dark dark:border-gray-700 pb-6">
                         <div>
                             <div class="flex flex-wrap items-center gap-3">
                                 <h3 class="text-3xl font-serif font-bold text-charcoal dark:text-white">v2.4.0</h3>
-                                <span class="bg-breadcrumb/10 dark:bg-eggyolk/15 text-breadcrumb dark:text-eggyolk text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Latest Release</span>
                             </div>
                             <span class="inline-block mt-1 text-sm font-medium text-gray-500 dark:text-gray-400">November 11, 2026</span>
                         </div>
