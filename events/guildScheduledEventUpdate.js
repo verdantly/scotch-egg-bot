@@ -93,6 +93,13 @@ module.exports = {
                                 }
                             }
                             eventDb[n.id].reminderMessageIds = [];
+                            if (eventDb[n.id].skippedUsers && n.scheduledStartTimestamp) {
+                                for (const [uid, skippedTs] of Object.entries(eventDb[n.id].skippedUsers)) {
+                                    if (skippedTs < n.scheduledStartTimestamp) {
+                                        delete eventDb[n.id].skippedUsers[uid];
+                                    }
+                                }
+                            }
                             await saveDb();
                         } else {
                             const guildLocale = getNormalizedLocale(n.guild.preferredLocale);

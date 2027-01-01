@@ -145,6 +145,7 @@ To minimize disk wear on single-board computers (like the Raspberry Pi) and prot
 **Public Commands**
 - `/upcoming` - Public command to view a paginated list of upcoming events and quickly opt in to reminders.
 - `/myreminders` - Public command that lists a paginated view of all upcoming events you are currently receiving reminders for in this server.
+- `/ping [message]` - Mention everyone signed up for an event (Scotch Egg opted-in users and Discord's native Interested subscribers) inside its discussion thread. Usable by signed-up attendees, the event host, and server admins (5-minute per-thread cooldown; admins exempt).
 - `/help` - Displays information on how to use the bot and a list of available commands (dynamically filtered to only show Administrator commands to server administrators).
 
 ---

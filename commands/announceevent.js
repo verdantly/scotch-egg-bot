@@ -90,7 +90,7 @@ module.exports = {
 
         const isAdmin = !!(interaction.member && interaction.member.permissions && typeof interaction.member.permissions.has === 'function'
             ? interaction.member.permissions.has(PermissionFlagsBits.ManageGuild)
-            : true);
+            : false);
         const isCreator = !!(event.creatorId && interaction.user && event.creatorId === interaction.user.id);
         if (!isAdmin && !isCreator) {
             return interaction.editReply({ content: t(userLocale, 'announce_not_authorized') });

@@ -181,30 +181,32 @@ function scheduleRemindersForEvent(event, now = Date.now()) {
                         const userIds = rawUserIds.filter(id => skippedUsers[id] !== event.scheduledStartTimestamp);
                         
                         const currentFormattedTime = getFormattedTimeString(event.scheduledStartTimestamp, null, 'F');
-                        const currentLocation = event.entityMetadata?.location || (event.channelId ? `<#${event.channelId}>` : 'Discord');
+                        const currentName = rawEvent.name || event.name;
+                        const currentDescription = rawEvent.description !== undefined ? rawEvent.description : event.description;
+                        const currentLocation = rawEvent.entity_metadata?.location || (rawEvent.channel_id ? `<#${rawEvent.channel_id}>` : null) || event.entityMetadata?.location || (event.channelId ? `<#${event.channelId}>` : 'Discord');
                         const guildLocale = getNormalizedLocale(event.guild.preferredLocale);
                         const baseMsg = alert.ms === 0
                             ? t(guildLocale, 'reminder_starting_now', {
-                                name: event.name,
+                                name: currentName,
                                 time: currentFormattedTime,
                                 location: currentLocation
                             })
                             : t(guildLocale, mode === 'public' ? 'reminder_body_public' : 'reminder_body_private', {
                                 value: alert.value,
                                 unit: alert.unit,
-                                name: event.name,
+                                name: currentName,
                                 time: currentFormattedTime,
                                 location: currentLocation
                             });
                         
                         let truncatedDesc = '';
-                        if (event.description) {
+                        if (currentDescription) {
                             const maxDescLength = 1900 - baseMsg.length - 10;
                             if (maxDescLength > 10) {
-                                if (event.description.length > maxDescLength) {
-                                    truncatedDesc = `\n\n${event.description.substring(0, maxDescLength - 3)}...`;
+                                if (currentDescription.length > maxDescLength) {
+                                    truncatedDesc = `\n\n${currentDescription.substring(0, maxDescLength - 3)}...`;
                                 } else {
-                                    truncatedDesc = `\n\n${event.description}`;
+                                    truncatedDesc = `\n\n${currentDescription}`;
                                 }
                             }
                         }

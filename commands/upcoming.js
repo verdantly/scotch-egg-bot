@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, GuildScheduledEventStatus } = require('discord.js');
+const { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, GuildScheduledEventStatus, MessageFlags } = require('discord.js');
 const { t, getNormalizedLocale } = require('../i18n.js');
 const { eventDb } = require('../storage.js');
 const { getFormattedTimeString } = require('../utils.js');
@@ -86,7 +86,7 @@ module.exports = {
         .setDMPermission(false),
     generateUpcomingPage,
     async execute(interaction) {
-        await interaction.deferReply({ flags: 64 }); // Ephemeral
+        await interaction.deferReply({ flags: MessageFlags.Ephemeral });
         const payload = await generateUpcomingPage(interaction, 0);
         await interaction.editReply(payload);
     }

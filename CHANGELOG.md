@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.0] - 2027-01-01
+
+### Added
+- **Discussion Thread Attendee Mention (`/ping [message]`):** Signed-up attendees (both Scotch Egg opted-in users and Discord's native **Interested** subscribers), the event host, and server administrators (`Manage Server`) can now run `/ping` inside an active event's discussion thread to mention everyone signed up for the event. Includes an optional message, a 5-minute per-thread cooldown (admins exempt), automatic 2,000-character message chunking, safe `allowedMentions` (preventing `@everyone` / role injection), and full localization across all 5 languages (`en`, `es`, `de`, `fr`, `pt`).
+
+### Changed
+- **Raspberry Pi Gateway & Cache Optimization:** Removed the unused `GuildMessages` gateway intent and applied bounded `Options.cacheWithLimits(...)` cache limits in `index.js` to minimize memory usage on single-board computers.
+- **Docker Build Hygiene:** Updated `Dockerfile` to use `npm ci --omit=dev` in place of the deprecated `--only=production` flag.
+- **Consistent Ephemeral Flags:** Updated `/upcoming` and `/myreminders` to use `MessageFlags.Ephemeral` instead of magic number `64`.
+
+### Fixed
+- **Fail-Closed Authorization on `/announceevent`:** Fixed `isAdmin` in `/announceevent` to default to `false` when member permissions are unavailable instead of failing open.
+- **Serialized Config Writes:** Serialized `saveConfig()` through a promise queue in `storage.js` so rapid concurrent `/settings view` toggle clicks cannot collide on `config.json.tmp`.
+- **Stale `skippedUsers` Pruning on Rollover:** Recurring event rollovers now automatically prune expired `skippedUsers` entries from `events.json`.
+- **Option-Budget Pagination in `/myreminders`:** Paginated `/myreminders` by Discord's 25-option select menu budget so skipped recurring events (which add both cancel and resume options) never push later events out of the dropdown.
+- **Fresh Event Details in Reminders:** Reminder dispatches now prefer fresh `name`, `description`, and `location` fields from the live Discord REST event check rather than stale closure values.
+- **Security Dependency Patch:** Updated `ws` via `npm audit fix` to resolve high-severity WebSocket DoS advisories.
+
 ## [2.4.0] - 2026-11-11
 
 ### Added

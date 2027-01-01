@@ -222,29 +222,34 @@ function loadServerConfig() {
 loadEventsDb();
 loadServerConfig();
 
+let configSavePromise = Promise.resolve();
+
 /**
- * Safely saves the server configuration to disk using an atomic write process.
- * Prevents data corruption and handles Docker volume EBUSY locks.
+ * Safely saves the server configuration to disk using a serialized atomic write process.
+ * Prevents data corruption, concurrent temp-file collisions, and handles Docker volume EBUSY locks.
  * @returns {Promise<void>}
  */
-async function saveConfig() {
-    try {
-        const data = JSON.stringify(serverConfig);
-        const tempPath = `${CONFIG_PATH}.tmp`;
-        await fs.promises.writeFile(tempPath, data);
+function saveConfig() {
+    configSavePromise = configSavePromise.then(async () => {
         try {
-            await fs.promises.rename(tempPath, CONFIG_PATH);
-        } catch (renameErr) {
-            if (renameErr.code === 'EBUSY' || renameErr.code === 'EXDEV') {
-                await fs.promises.writeFile(CONFIG_PATH, data);
-                await fs.promises.unlink(tempPath).catch(() => {});
-            } else throw renameErr;
+            const data = JSON.stringify(serverConfig);
+            const tempPath = `${CONFIG_PATH}.tmp`;
+            await fs.promises.writeFile(tempPath, data);
+            try {
+                await fs.promises.rename(tempPath, CONFIG_PATH);
+            } catch (renameErr) {
+                if (renameErr.code === 'EBUSY' || renameErr.code === 'EXDEV') {
+                    await fs.promises.writeFile(CONFIG_PATH, data);
+                    await fs.promises.unlink(tempPath).catch(() => {});
+                } else throw renameErr;
+            }
+            // Write the backup copy to config.json.bak
+            await fs.promises.writeFile(`${CONFIG_PATH}.bak`, data).catch(() => {});
+        } catch (err) {
+            errorHandler('Failed to save config', err);
         }
-        // Write the backup copy to config.json.bak
-        await fs.promises.writeFile(`${CONFIG_PATH}.bak`, data).catch(() => {});
-    } catch (err) {
-        errorHandler('Failed to save config', err);
-    }
+    });
+    return configSavePromise;
 }
 
 let savePromise = Promise.resolve();

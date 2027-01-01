@@ -13,9 +13,22 @@ const { forceSaveDb } = require('./storage');
 const client = new Client({
     intents: [
         GatewayIntentBits.Guilds,
-        GatewayIntentBits.GuildScheduledEvents,
-        GatewayIntentBits.GuildMessages
-    ]
+        GatewayIntentBits.GuildScheduledEvents
+    ],
+    makeCache: Options.cacheWithLimits({
+        ...Options.DefaultMakeCacheSettings,
+        MessageManager: 0,
+        PresenceManager: 0,
+        ReactionManager: 0,
+        ReactionUserManager: 0,
+        GuildEmojiManager: 0,
+        GuildStickerManager: 0,
+        VoiceStateManager: 0,
+        StageInstanceManager: 0,
+        GuildBanManager: 0,
+        GuildInviteManager: 0,
+        ThreadMemberManager: 0
+    })
 });
 
 // Setup Services
